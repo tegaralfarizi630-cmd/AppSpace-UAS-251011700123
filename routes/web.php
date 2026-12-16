@@ -54,4 +54,24 @@ Route::middleware(['auth', 'admin'])
 
         Route::get('/reports/applications', [ReportController::class, 'applications'])
             ->name('reports.applications');
-    });
+    
+
+            use Illuminate\Support\Facades\Artisan;
+
+Route::get('/jalankan-seeder-appspace/{key}', function ($key) {
+    $secret = env('APPSPACE_SEEDER_KEY');
+
+    abort_unless(
+        $secret && hash_equals($secret, $key),
+        403
+    );
+
+    Artisan::call('db:seed', [
+        '--class' => 'ApplicationSeeder',
+        '--force' => true,
+    ]);
+
+    return 'Seeder aplikasi berhasil dijalankan!';
+});
+            });
+
