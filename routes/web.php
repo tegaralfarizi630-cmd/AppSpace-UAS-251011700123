@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\ApplicationController;
 use App\Http\Controllers\Admin\ReportController;
@@ -9,7 +10,6 @@ use App\Models\Application;
 use App\Models\User;
 
 // AUTHENTICATION
-
 Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
 
@@ -21,7 +21,6 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
 // HALAMAN PUBLIK
-
 Route::get('/', [PublicApplicationController::class, 'index'])
     ->name('home');
 
@@ -29,7 +28,6 @@ Route::get('/applications/{application}', [PublicApplicationController::class, '
     ->name('public.applications.show');
 
 // HALAMAN ADMINISTRATOR
-
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
@@ -54,11 +52,11 @@ Route::middleware(['auth', 'admin'])
 
         Route::get('/reports/applications', [ReportController::class, 'applications'])
             ->name('reports.applications');
-    
+    });
 
-            use Illuminate\Support\Facades\Artisan;
-
+// ROUTE SEMENTARA UNTUK MENJALANKAN SEEDER
 Route::get('/jalankan-seeder-appspace/{key}', function ($key) {
+
     $secret = env('APPSPACE_SEEDER_KEY');
 
     abort_unless(
@@ -72,6 +70,5 @@ Route::get('/jalankan-seeder-appspace/{key}', function ($key) {
     ]);
 
     return 'Seeder aplikasi berhasil dijalankan!';
-});
-            });
 
+});
