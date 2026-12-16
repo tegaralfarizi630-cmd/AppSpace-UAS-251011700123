@@ -54,7 +54,7 @@ Route::middleware(['auth', 'admin'])
             ->name('reports.applications');
     });
 
-// ROUTE SEMENTARA UNTUK MENJALANKAN SEEDER
+// ROUTE SEMENTARA UNTUK MENJALANKAN SEMUA SEEDER
 Route::get('/jalankan-seeder-appspace/{key}', function ($key) {
 
     $secret = env('APPSPACE_SEEDER_KEY');
@@ -65,10 +65,10 @@ Route::get('/jalankan-seeder-appspace/{key}', function ($key) {
     );
 
     Artisan::call('db:seed', [
-        '--class' => 'ApplicationSeeder',
+        '--class' => 'DatabaseSeeder',
         '--force' => true,
     ]);
 
-    return 'Seeder aplikasi berhasil dijalankan!';
+    return 'Berhasil! 8 aplikasi dan akun administrator sudah dibuat.';
 
 });
