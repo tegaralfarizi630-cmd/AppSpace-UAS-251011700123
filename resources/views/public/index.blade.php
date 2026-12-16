@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -379,20 +380,11 @@
         </button>
 
         <div class="collapse navbar-collapse" id="navbarMenu">
-
             <div class="navbar-nav ms-auto align-items-lg-center">
 
-                <a class="nav-link" href="{{ route('home') }}">
-                    Beranda
-                </a>
-
-                <a class="nav-link" href="#aplikasi">
-                    Katalog Aplikasi
-                </a>
-
-                <a class="nav-link" href="#tentang">
-                    Tentang
-                </a>
+                <a class="nav-link" href="{{ route('home') }}">Beranda</a>
+                <a class="nav-link" href="#aplikasi">Katalog Aplikasi</a>
+                <a class="nav-link" href="#tentang">Tentang</a>
 
                 <a href="{{ route('login') }}"
                    class="btn-appspace ms-lg-3 mt-3 mt-lg-0">
@@ -405,11 +397,9 @@
     </div>
 </nav>
 
-
 <!-- HERO -->
 <section class="hero">
     <div class="container">
-
         <div class="row align-items-center g-5">
 
             <div class="col-lg-7">
@@ -456,18 +446,14 @@
                     </div>
 
                     <div>
-                        <div class="fw-bold fs-4">
-                            Mudah
-                        </div>
+                        <div class="fw-bold fs-4">Mudah</div>
                         <small class="text-secondary">
                             Akses informasi
                         </small>
                     </div>
 
                     <div>
-                        <div class="fw-bold fs-4">
-                            Terpusat
-                        </div>
+                        <div class="fw-bold fs-4">Terpusat</div>
                         <small class="text-secondary">
                             Satu direktori
                         </small>
@@ -481,9 +467,7 @@
 
                 <div class="hero-panel">
 
-                    <div class="panel-icon mb-3">
-                        ◈
-                    </div>
+                    <div class="panel-icon mb-3">◈</div>
 
                     <h5 class="fw-bold mb-1">
                         Jelajahi AppSpace
@@ -513,14 +497,11 @@
             </div>
 
         </div>
-
     </div>
 </section>
 
-
 <!-- KATALOG APLIKASI -->
 <section class="section-area" id="aplikasi">
-
     <div class="container">
 
         <div class="catalog-toolbar">
@@ -558,13 +539,19 @@
 
                         <div class="application-card">
 
+                            {{-- GAMBAR KATALOG --}}
                             @if($application->image)
 
                                 <img
-                                    src="{{ asset('storage/' . $application->image) }}"
+                                    src="{{ asset($application->image) }}"
                                     class="application-image"
                                     alt="{{ $application->name }}"
-                                    loading="lazy">
+                                    loading="lazy"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                                <div class="no-image" style="display:none;">
+                                    Gambar tidak ditemukan
+                                </div>
 
                             @else
 
@@ -585,7 +572,7 @@
                                 </h5>
 
                                 <p class="application-description">
-                                    {{ Str::limit($application->description, 110) }}
+                                    {{ \Illuminate\Support\Str::limit($application->description, 110) }}
                                 </p>
 
                                 <div class="d-flex justify-content-between align-items-center mt-3">
@@ -636,13 +623,10 @@
         @endif
 
     </div>
-
 </section>
-
 
 <!-- TENTANG -->
 <section class="section-area about-section" id="tentang">
-
     <div class="container">
 
         <div class="row align-items-center g-4">
@@ -675,69 +659,45 @@
 
                     <div class="col-md-6">
                         <div class="about-box">
-
                             <div class="about-number mb-2">01</div>
-
-                            <h6 class="fw-bold">
-                                Informasi Terstruktur
-                            </h6>
-
+                            <h6 class="fw-bold">Informasi Terstruktur</h6>
                             <p class="text-secondary small mb-0">
                                 Data aplikasi disajikan secara rapi
                                 agar mudah dipahami pengunjung.
                             </p>
-
                         </div>
                     </div>
 
                     <div class="col-md-6">
                         <div class="about-box">
-
                             <div class="about-number mb-2">02</div>
-
-                            <h6 class="fw-bold">
-                                Mudah Diakses
-                            </h6>
-
+                            <h6 class="fw-bold">Mudah Diakses</h6>
                             <p class="text-secondary small mb-0">
                                 Pengunjung dapat menjelajahi katalog
                                 tanpa harus melakukan login.
                             </p>
-
                         </div>
                     </div>
 
                     <div class="col-md-6">
                         <div class="about-box">
-
                             <div class="about-number mb-2">03</div>
-
-                            <h6 class="fw-bold">
-                                Informasi Developer
-                            </h6>
-
+                            <h6 class="fw-bold">Informasi Developer</h6>
                             <p class="text-secondary small mb-0">
                                 Setiap aplikasi dilengkapi informasi
                                 pengembang dan versi.
                             </p>
-
                         </div>
                     </div>
 
                     <div class="col-md-6">
                         <div class="about-box">
-
                             <div class="about-number mb-2">04</div>
-
-                            <h6 class="fw-bold">
-                                Pengelolaan Data
-                            </h6>
-
+                            <h6 class="fw-bold">Pengelolaan Data</h6>
                             <p class="text-secondary small mb-0">
                                 Administrator dapat mengelola data
                                 aplikasi melalui halaman khusus.
                             </p>
-
                         </div>
                     </div>
 
@@ -746,15 +706,11 @@
             </div>
 
         </div>
-
     </div>
-
 </section>
-
 
 <!-- FOOTER -->
 <footer>
-
     <div class="container">
 
         <div class="row align-items-center g-3">
@@ -781,11 +737,8 @@
             </div>
 
         </div>
-
     </div>
-
 </footer>
-
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
