@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -543,11 +542,11 @@
                             @if($application->image)
 
                                 <img
-                                    src="{{ asset($application->image) }}"
+                                    src="{{ asset('storage/' . ltrim($application->image, '/')) }}"
                                     class="application-image"
                                     alt="{{ $application->name }}"
                                     loading="lazy"
-                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    onerror="if (!this.dataset.fallback) { this.dataset.fallback = '1'; this.src = '{{ asset($application->image) }}'; } else { this.style.display = 'none'; this.nextElementSibling.style.display = 'flex'; }">
 
                                 <div class="no-image" style="display:none;">
                                     Gambar tidak ditemukan
